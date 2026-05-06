@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FreeWayVPN — твой личный интернет без границ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0f1c, #03050a);
+            color: #fff;
+            line-height: 1.5;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 5px #2b7ef0; }
+            50% { text-shadow: 0 0 20px #2b7ef0, 0 0 30px #a855f7; }
+            100% { text-shadow: 0 0 5px #2b7ef0; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #2b7ef0, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: glowPulse 3s infinite ease-in-out;
+        }
+
+        .hero {
+            background: rgba(15, 25, 45, 0.5);
+            backdrop-filter: blur(20px);
+            border-radius: 64px;
+            padding: 60px 32px;
+            text-align: center;
+            margin-bottom: 48px;
+            border: 1px solid rgba(43,126,240,0.4);
+            transition: 0.3s;
+        }
+
+        .hero:hover {
+            transform: scale(1.01);
+            border-color: #2b7ef0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(43,126,240,0.2), rgba(168,85,247,0.2));
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            color: #2b7ef0;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff, #2b7ef0, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            background: linear-gradient(95deg, #2b7ef0, #1a5bc4, #2b7ef0);
+            background-size: 200% auto;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(43,126,240,0.4);
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin: 64px 0 40px;
+            background: linear-gradient(135deg, #fff, #2b7ef0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #2b7ef0;
+            background: rgba(43,126,240,0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #2b7ef0;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .period-switch {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 40px 0 32px;
+        }
+
+        .period-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .period-btn.active {
+            background: linear-gradient(135deg, #2b7ef0, #1a5bc4);
+            color: white;
+            box-shadow: 0 0 20px rgba(43,126,240,0.4);
+            border-color: transparent;
+        }
+
+        .plans {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 30px 0 60px;
+        }
+
+        .card {
+            background: rgba(15, 25, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 40px 32px;
+            border: 1px solid rgba(43,126,240,0.3);
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #2b7ef0;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+        }
+
+        .card.edge {
+            background: linear-gradient(145deg, rgba(43,126,240,0.12), rgba(168,85,247,0.06));
+            border-color: #a855f7;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: -14px;
+            right: 24px;
+            background: linear-gradient(95deg, #a855f7, #7c3aed);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .price {
+            font-size: 44px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 16px;
+            font-weight: normal;
+            color: #94a3b8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .features-list li {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .features-list i {
+            width: 24px;
+            color: #2b7ef0;
+            font-size: 18px;
+        }
+
+        .ai-block {
+            background: linear-gradient(135deg, rgba(43,126,240,0.12), rgba(168,85,247,0.08));
+            border-radius: 64px;
+            padding: 60px 32px;
+            margin: 60px 0;
+            text-align: center;
+            border: 1px solid rgba(168,85,247,0.3);
+        }
+
+        .ai-block h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .ai-item i {
+            font-size: 48px;
+            color: #a855f7;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .ai-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .ai-item p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .plans {
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            .card {
+                flex: 1;
+                max-width: 380px;
+            }
+            .hero h1 {
+                font-size: 68px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero {
+                padding: 40px 20px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+            .ai-block h2 {
+                font-size: 28px;
+            }
+            .price {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo fade-up">FreeWayVPN</div>
+
+    <div class="hero fade-up">
+        <div class="hero-badge">
+            <i class="fas fa-microchip"></i> ИИ-ускорение 2026
+        </div>
+        <h1>Интернет без границ<br>с искусственным интеллектом</h1>
+        <p>Мгновенный доступ к YouTube, TikTok, Instagram. Безлимит, высокая скорость, полная анонимность.</p>
+        <a href="https://t.me/freeevvayvpn_bot" class="btn">🚀 Купить подписку</a>
+    </div>
+
+    <div class="section-title fade-up">Почему уже 500+ человек выбрали нас</div>
+    <div class="grid">
+        <div class="feature-card fade-up">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Молниеносная скорость</h3>
+            <p>Специальные серверы в Европе до 1 Гбит/с. Никаких задержек.</p>
+        </div>
+        <div class="feature-card fade-up">
+            <div class="feature-icon"><i class="fas fa-user-lock"></i></div>
+            <h3>Zero-logs политика</h3>
+            <p>Ваши данные в полной безопасности. Никто не узнает, что вы в сети.</p>
+        </div>
+        <div class="feature-card fade-up">
+            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+            <h3>Обход блокировок</h3>
+            <p>Работает там, где другие отключаются. Доступ к любым сайтам.</p>
+        </div>
+        <div class="feature-card fade-up">
+            <div class="feature-icon"><i class="fab fa-telegram-plane"></i></div>
+            <h3>Бот 24/7</h3>
+            <p>Мгновенная выдача ключей. Поддержка всегда на связи.</p>
+        </div>
+    </div>
+
+    <div class="period-switch fade-up" id="periodSwitch">
+        <button class="period-btn active" data-period="month">1 месяц</button>
+        <button class="period-btn" data-period="quarter">3 месяца</button>
+        <button class="period-btn" data-period="halfyear">6 месяцев</button>
+    </div>
+
+    <div class="plans" id="plansContainer"></div>
+
+    <div class="ai-block fade-up">
+        <h2><i class="fas fa-brain"></i> Edge AI — твой личный интеллект</h2>
+        <p>Искусственный интеллект адаптирует VPN под твои задачи в реальном времени</p>
+        <div class="ai-grid">
+            <div class="ai-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>Гео-интеллект</h4>
+                <p>Автоматически выбираем сервер ближе к тебе для минимального пинга</p>
+            </div>
+            <div class="ai-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Приоритет трафика</h4>
+                <p>Твои пакеты идут первыми — никаких задержек</p>
+            </div>
+            <div class="ai-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Адаптивный протокол</h4>
+                <p>Самый быстрый шифр под твою сеть. Меняем протокол автоматически</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer fade-up">
+        <p>© 2026 FreeWayVPN — твой надёжный проводник в мир без границ</p>
+        <p style="margin-top: 12px;">
+            <a href="https://t.me/freeevvayvpn_bot" style="color:#2b7ef0; text-decoration: none;">📱 @freeevvayvpn_bot</a>
+        </p>
+    </div>
+</div>
+
+<!-- ИИ-ассистент -->
+<div class="ai-chat" id="aiChatBtn">
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="white">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/>
+    </svg>
+</div>
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        🤖 ИИ-помощник
+        <button class="chat-close" id="chatClose">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">Привет! Я ИИ-помощник FreeWayVPN. Задавайте вопросы о тарифах, подключении и оплате.</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Напишите вопрос...">
+        <button class="chat-send" id="chatSend">→</button>
+    </div>
+</div>
+
+<style>
+    .ai-chat {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+        transition: all 0.3s;
+        z-index: 1000;
+        animation: glowPulse 2s infinite;
+    }
+    .ai-chat:hover {
+        transform: scale(1.1);
+    }
+    .chat-window {
+        position: fixed;
+        bottom: 100px;
+        right: 24px;
+        width: 90%;
+        max-width: 380px;
+        height: 500px;
+        background: #1e293b;
+        border-radius: 20px;
+        display: none;
+        flex-direction: column;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        z-index: 1001;
+        border: 1px solid rgba(255,255,255,0.1);
+        animation: fadeUp 0.3s ease-out;
+    }
+    .chat-header {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        padding: 16px;
+        border-radius: 20px 20px 0 0;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .chat-close {
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: background 0.3s;
+    }
+    .chat-close:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    .chat-messages {
+        flex: 1;
+        padding: 16px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .message {
+        padding: 10px 14px;
+        border-radius: 18px;
+        max-width: 85%;
+        word-wrap: break-word;
+        animation: fadeUp 0.2s ease-out;
+    }
+    .user-message {
+        background: #3b82f6;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+    }
+    .bot-message {
+        background: #334155;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+    }
+    .chat-input-area {
+        display: flex;
+        padding: 16px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        gap: 10px;
+    }
+    .chat-input {
+        flex: 1;
+        padding: 12px;
+        border-radius: 25px;
+        border: none;
+        background: #334155;
+        color: white;
+        font-size: 0.9rem;
+    }
+    .chat-input:focus {
+        outline: none;
+        border: 1px solid #3b82f6;
+    }
+    .chat-send {
+        background: #3b82f6;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .chat-send:hover {
+        background: #2563eb;
+        transform: scale(1.02);
+    }
+</style>
+
+<script>
+    // Цены по периодам
+    const prices = {
+        month: { standart: 150, edge: 250 },
+        quarter: { standart: 400, edge: 650 },
+        halfyear: { standart: 700, edge: 1150 }
+    };
+
+    function updatePlans(period) {
+        const container = document.getElementById('plansContainer');
+        const p = prices[period];
+        let periodText = '';
+        
+        if (period === 'month') periodText = 'мес';
+        else if (period === 'quarter') periodText = '3 мес';
+        else if (period === 'halfyear') periodText = '6 мес';
+
+        container.innerHTML = `
+            <div class="card fade-up">
+                <h3>🔹 Standart</h3>
+                <div class="price">${p.standart} ₽ <span>/ ${periodText}</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 1 устройство</li>
+                    <li><i class="fas fa-infinity"></i> Безлимитный трафик</li>
+                    <li><i class="fas fa-tachometer-alt"></i> До 300 Мбит/с</li>
+                    <li><i class="fas fa-headset"></i> Приоритетная поддержка</li>
+                </ul>
+                <a href="https://t.me/freeevvayvpn_bot" class="btn">Выбрать Standart →</a>
+            </div>
+            <div class="card edge fade-up">
+                <div class="card-badge">🔥 AI Edge</div>
+                <h3>⚡ Edge</h3>
+                <div class="price">${p.edge} ₽ <span>/ ${periodText}</span></div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 1 устройство</li>
+                    <li><i class="fas fa-infinity"></i> Безлимитный трафик</li>
+                    <li><i class="fas fa-rocket"></i> До 1 Гбит/с</li>
+                    <li><i class="fas fa-microchip"></i> AI-выбор сервера</li>
+                    <li><i class="fas fa-crown"></i> Приоритет трафика</li>
+                    <li><i class="fas fa-headset"></i> VIP-поддержка 24/7</li>
+                </ul>
+                <a href="https://t.me/freeevvayvpn_bot" class="btn">Выбрать Edge →</a>
+            </div>
+        `;
+        
+        // Повторно применяем анимацию к новым карточкам
+        const newCards = document.querySelectorAll('.card');
+        newCards.forEach(card => {
+            if (!card.classList.contains('visible')) {
+                setTimeout(() => card.classList.add('visible'), 100);
+            }
+        });
+    }
+
+    // Переключение периодов
+    document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updatePlans(btn.dataset.period);
+        });
+    });
+
+    // Инициализация (показываем 1 месяц)
+    updatePlans('month');
+
+    // Анимация появления при скролле
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ИИ-чат
+    const chatBtn = document.getElementById('aiChatBtn');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatClose = document.getElementById('chatClose');
+    const chatSend = document.getElementById('chatSend');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+
+    chatBtn.onclick = () => chatWindow.style.display = 'flex';
+    chatClose.onclick = () => chatWindow.style.display = 'none';
+
+    function addMessage(text, isUser) {
+        const div = document.createElement('div');
+        div.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(message) {
+        const msg = message.toLowerCase();
+        if (msg.includes('тариф') || msg.includes('цена') || msg.includes('сколько стоит')) {
+            return "💎 Тарифы FreeWayVPN:\n• Standart — 150₽/месяц\n• Edge — 250₽/месяц\n• 3 месяца: Standart 400₽, Edge 650₽\n• 6 месяцев: Standart 700₽, Edge 1150₽";
+        } else if (msg.includes('купить') || msg.includes('оплатить')) {
+            return "📱 Купить подписку можно в нашем Telegram-боте: @freeevvayvpn_bot\n\nПросто нажмите на кнопку тарифа и следуйте инструкции.";
+        } else if (msg.includes('инструкц') || msg.includes('как подключить')) {
+            return "📖 Инструкция:\n1. Скачайте приложение Happ\n2. Нажмите «+» → «Вставить из буфера»\n3. Вставьте полученный ключ\n4. Нажмите «Подключиться»\n\nГотово!";
+        } else if (msg.includes('помощ') || msg.includes('поддержк')) {
+            return "🆘 Поддержка: @Lovely_lady_mms\n\nОтвечаем в течение часа.";
+        } else if (msg.includes('скорость') || msg.includes('пинг')) {
+            return "⚡ Скорость зависит от вашего провайдера. Обычно до 300 Мбит/с. Пинг до европейских серверов: 60-150 мс.";
+        } else {
+            return "❓ Не понял вопрос. Напишите:\n• Тарифы\n• Как купить\n• Инструкция\n• Поддержка\n• Скорость";
+        }
+    }
+
+    chatSend.onclick = () => {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        addMessage(text, true);
+        chatInput.value = '';
+        setTimeout(() => {
+            const reply = getBotReply(text);
+            addMessage(reply, false);
+        }, 500);
+    };
+    chatInput.onkeypress = (e) => { if (e.key === 'Enter') chatSend.click(); };
+    
+    // Обработчик для кнопки вызова чата
+    document.getElementById('aiChatBtn').addEventListener('click', function() {
+        document.getElementById('chatWindow').style.display = 'flex';
+    });
+</script>
+
+</body>
+</html>
